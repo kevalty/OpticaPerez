@@ -14,6 +14,9 @@ Sistema de gestión integral para Óptica Pérez (optometría y contactología):
 - Convenciones como en GestorClub / AroStats: Next.js + Supabase, roles bien separados, multi-tenant si se replica a otras ópticas.
 - Gestor de paquetes: npm. Idioma de la UI: español. Marca: azul marino (#262d7a) y azul iris (#2f86d6), ver `app/globals.css`.
 
+## Página de presentación
+`/` (`app/page.tsx`) es la página pública y estática que explica el sistema (qué es, módulos, cómo funciona, para el cliente, seguridad, locales) y lleva al login (`/login`; si ya hay sesión el login manda al panel). Marcada `noindex`: es un sistema interno.
+
 ## Módulos
 1. **Fichas médicas**: paciente, observaciones, Rx anterior, Add, A.V.C.C./A.V.S.C., P.P.C., queratometría, oftalmoscopia, retinoscopia, lectura de computador (todo OD/OI), tabla RX (esfera, cilindro, eje, A.V., ADD, D.P.), color de lente, bifocal, lente de contacto (prueba y A.V.), recomendaciones, optometrista responsable. Historial por paciente ordenado por fecha.
 2. **Turnos**: registro en mostrador, paso directo al consultorio, agenda diaria, estados: en espera / en consulta / atendido.
