@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Icono } from "@/components/icons";
-import { NEGOCIO } from "@/lib/negocio";
 
 // Pagina de presentacion del sistema (publica y estatica). Desde aqui se entra al login; si ya hay sesion, el login lleva al panel.
 export const metadata: Metadata = {
-  title: "Óptica Pérez · Sistema de gestión",
+  title: "GestorOptical · Sistema de gestión para ópticas",
   description:
-    "Sistema de gestión de Óptica Pérez: pacientes, turnos, consulta del doctor, ventas, pedidos con seguimiento para el cliente, inventario con fotos, WhatsApp y reportes en un solo lugar.",
+    "GestorOptical: pacientes, turnos, consulta del doctor, ventas, pedidos con seguimiento para el cliente, inventario con fotos, WhatsApp y reportes en un solo lugar.",
   openGraph: {
-    title: "Óptica Pérez · Sistema de gestión",
+    title: "GestorOptical · Sistema de gestión para ópticas",
     description: "Todo el trabajo de la óptica, en orden de principio a fin.",
-    images: ["/logo.png"],
     locale: "es_EC",
     type: "website",
   },
@@ -36,7 +33,7 @@ const MODULOS = [
   { icono: "pacientes", titulo: "Pacientes y turnos", texto: "Registro con cédula o pasaporte, agenda del día, turnos para otra fecha y control de quién espera y quién está en consulta." },
   { icono: "fichas", titulo: "Consulta y fichas médicas", texto: "El doctor atiende desde una pantalla pensada para ir rápido: consulta rápida o ficha completa, Rx, hoja para el laboratorio y certificado listo para imprimir." },
   { icono: "ventas", titulo: "Ventas y abonos", texto: "Venta en una sola pantalla, descuentos controlados, cobro completo o por abonos, saldos pendientes y comprobante. Los cálculos los hace la base de datos." },
-  { icono: "pedidos", titulo: "Pedidos y laboratorio", texto: "Cada trabajo avanza paso a paso —enviado a hacer, laboratorio, Riobamba, listo, entregado— y deja registrado quién lo movió y cuándo." },
+  { icono: "pedidos", titulo: "Pedidos y laboratorio", texto: "Cada trabajo avanza paso a paso —enviado a hacer, laboratorio, sede, listo, entregado— y deja registrado quién lo movió y cuándo." },
   { icono: "inventario", titulo: "Inventario con fotos", texto: "Monturas, gafas, lentes e insumos con marca, modelo y color, alertas de stock bajo, historial de movimientos y foto tomada desde el celular." },
   { icono: "whatsapp", titulo: "WhatsApp automático", texto: "Mensajes cuidados al cerrar la venta, cuando el pedido está listo y al entregarlo; recordatorios de turno, saldo, control y cumpleaños." },
   { icono: "reportes", titulo: "Reportes", texto: "Ventas por periodo, producto, tipo, vendedor y método de pago, con descarga en Excel (CSV) y hoja lista para guardar en PDF." },
@@ -65,6 +62,28 @@ const SEGURIDAD = [
   { titulo: "Respaldo diario", texto: "Copias automáticas de la información y un plan de recuperación documentado." },
   { titulo: "El cliente solo ve lo suyo", texto: "Su enlace muestra el estado de su pedido; nunca su cédula, correo ni las medidas de su receta." },
 ];
+
+// Marca propia de la pagina (ojo estilizado). No usa ningun logo de terceros.
+function MarcaGO({ className = "size-9" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+      <rect width="48" height="48" rx="12" fill="#262d7a" />
+      <path d="M6 24c4.5-8 11-12 18-12s13.5 4 18 12c-4.5 8-11 12-18 12S10.5 32 6 24z" fill="#fff" />
+      <circle cx="24" cy="24" r="7.5" fill="#2f86d6" />
+      <circle cx="24" cy="24" r="3.2" fill="#1b1f4b" />
+      <circle cx="26.5" cy="21.5" r="1.4" fill="#fff" />
+    </svg>
+  );
+}
+
+function Nombre({ claro = false }: { claro?: boolean }) {
+  return (
+    <span className="text-xl font-extrabold tracking-tight">
+      <span className={claro ? "text-white" : "text-brand"}>Gestor</span>
+      <span className={claro ? "text-iris-light" : "text-iris"}>Optical</span>
+    </span>
+  );
+}
 
 function Titulo({ etiqueta, titulo, texto }: { etiqueta: string; titulo: string; texto?: string }) {
   return (
@@ -133,7 +152,7 @@ function VistaCliente() {
     <div className="mx-auto w-64 rounded-[2.2rem] bg-brand-dark p-2.5 shadow-xl" aria-hidden="true">
       <div className="rounded-[1.7rem] bg-white p-4">
         <div className="mb-3 flex items-center justify-between">
-          <Image src="/logo-icon.png" alt="" width={442} height={384} className="h-auto w-9" />
+          <MarcaGO className="size-8" />
           <span className="font-mono text-[10px] text-brand-dark/50">Pedido N.º 000123</span>
         </div>
         <div className="rounded-2xl bg-emerald-50 p-3 text-center ring-1 ring-emerald-200">
@@ -141,7 +160,7 @@ function VistaCliente() {
           <p className="text-base font-bold text-brand">¡Tu pedido está listo!</p>
         </div>
         <ul className="mt-3 flex flex-col gap-2 text-xs">
-          {["Enviado a hacer", "En el laboratorio", "Enviado a Riobamba", "Listo para recibir"].map((t) => (
+          {["Enviado a hacer", "En el laboratorio", "Enviado a la sede", "Listo para recibir"].map((t) => (
             <li key={t} className="flex items-center gap-2">
               <span className="flex size-5 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-bold text-white">✓</span>
               <span className="font-medium text-brand-dark">{t}</span>
@@ -165,8 +184,9 @@ export default function Home() {
       {/* Encabezado */}
       <header className="sticky top-0 z-40 border-b border-brand/10 bg-white/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link href="/" aria-label="Óptica Pérez, inicio" className="shrink-0">
-            <Image src="/logo.png" alt="Óptica Pérez" width={360} height={249} priority className="h-auto w-24 sm:w-28" />
+          <Link href="/" aria-label="GestorOptical, inicio" className="flex shrink-0 items-center gap-2.5">
+            <MarcaGO />
+            <Nombre />
           </Link>
           <nav aria-label="Secciones" className="hidden items-center gap-1 lg:flex">
             {NAV.map((n) => (
@@ -183,7 +203,7 @@ export default function Home() {
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:pb-28 lg:pt-20">
             <div>
               <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-brand shadow-sm ring-1 ring-brand/10">
-                <span className="size-2 rounded-full bg-emerald-500" /> En tus ojos desde 1977
+                <span className="size-2 rounded-full bg-emerald-500" /> Sistema de gestión para ópticas
               </p>
               <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-brand sm:text-5xl lg:text-6xl">
                 Toda tu óptica, <span className="text-iris">en orden</span> de principio a fin.
@@ -210,7 +230,7 @@ export default function Home() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <Titulo
               etiqueta="Qué es"
-              titulo="El sistema de gestión de Óptica Pérez"
+              titulo="GestorOptical: tu óptica en un solo sistema"
               texto="Reúne en un solo lugar lo que antes estaba en cuadernos, hojas sueltas y mensajes: cada paciente, cada consulta, cada venta y cada pedido, con su historial."
             />
             <div className="grid gap-5 md:grid-cols-3">
@@ -326,27 +346,18 @@ export default function Home() {
 
       {/* Pie */}
       <footer className="bg-brand-dark py-12 text-white/80">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-[1.2fr_2fr]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <Image src="/logo-icon.png" alt="" width={442} height={384} className="h-auto w-14 brightness-0 invert" />
-            <p className="mt-3 text-lg font-semibold text-white">{NEGOCIO.nombre.replace("OPTICA", "ÓPTICA").replace("PEREZ", "PÉREZ")}</p>
-            <p className="text-sm text-white/60">En tus ojos desde 1977</p>
-            <p className="mt-3 text-sm text-white/60">Optometría · Contactología · Examen visual computarizado</p>
+            <div className="flex items-center gap-2.5">
+              <MarcaGO className="size-10" />
+              <Nombre claro />
+            </div>
+            <p className="mt-3 max-w-md text-sm text-white/60">Sistema de gestión para ópticas: consultorio, mostrador, laboratorio e inventario en un solo lugar.</p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2">
-            {NEGOCIO.sucursales.map((s) => (
-              <div key={s.ciudad}>
-                <h3 className="mb-2 text-sm font-semibold uppercase tracking-widest text-iris-light">{s.ciudad}</h3>
-                <ul className="flex flex-col gap-2 text-sm">
-                  {s.locales.map((l) => <li key={l}>{l}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <Link href="/login" className={`${boton} bg-white text-brand hover:bg-iris-light`}>Ingresar al sistema</Link>
         </div>
-        <div className="mx-auto mt-10 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-white/10 px-4 pt-6 text-xs text-white/50 sm:px-6">
-          <p>© {anio} {NEGOCIO.nombre.replace("OPTICA", "Óptica").replace("PEREZ", "Pérez")}. Sistema de gestión.</p>
-          <Link href="/login" className="font-medium text-white/80 hover:text-white">Ingresar al sistema →</Link>
+        <div className="mx-auto mt-10 max-w-6xl border-t border-white/10 px-4 pt-6 text-xs text-white/50 sm:px-6">
+          <p>© {anio} GestorOptical. Todos los derechos reservados.</p>
         </div>
       </footer>
     </div>
